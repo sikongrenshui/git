@@ -1,0 +1,17 @@
+{
+  "seeds": [7, 19, 31, 43, 59],
+  "n_nodes": 8,
+  "samples_per_node": 240,
+  "test_samples_per_node": 120,
+  "n_features": 16,
+  "heterogeneity": 1.25,
+  "label_noise": 0.08,
+  "iterations": 320,
+  "batch_size": 32,
+  "learning_rate": 0.16,
+  "lr_decay": 0.0025,
+  "eval_every": 8,
+  "n_byzantine": 2,
+  "attack_scale": 8.0
+}
+

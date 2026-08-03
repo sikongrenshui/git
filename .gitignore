@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.jupyter/
+artifacts/tmp/
+artifacts/rendered_report/
+.pytest_cache/

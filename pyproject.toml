@@ -1,0 +1,11 @@
+[project]
+name = "decentralized-learning-security"
+version = "0.1.0"
+description = "Reproducible assessment project for decentralized learning, Byzantine attacks, and robust aggregation"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
