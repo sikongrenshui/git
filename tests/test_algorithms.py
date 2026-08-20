@@ -1,6 +1,7 @@
 from dml_security.algorithms import run_dpsgd, run_sgp
 from dml_security.data import make_federated_binary_data
-from dml_security.topology import directed_push_matrix, ring_mixing
+from dml_security.topology import directed_push_matrix, ring_mixing, time_varying_mixing
+from dml_security.trace import TRACE_FIELDS
 
 
 def _dataset():
@@ -47,3 +48,18 @@ def test_sgp_reduces_loss() -> None:
     assert history[-1]["test_loss"] < history[0]["test_loss"]
     assert history[-1]["test_accuracy"] > 0.62
 
+
+def test_decentralized_traces_have_uniform_observability_fields() -> None:
+    dataset = _dataset()
+    common = dict(
+        iterations=4, batch_size=16, learning_rate=0.1, lr_decay=0.0,
+        eval_every=2, seed=7,
+    )
+    dpsgd = run_dpsgd(dataset, time_varying_mixing(6), algorithm_name="time varying", **common)
+    sgp = run_sgp(dataset, directed_push_matrix(6), **common)
+    for history in (dpsgd, sgp):
+        assert all(field in history[-1] for field in TRACE_FIELDS)
+        assert history[0]["transmitted_bytes"] == 0
+        assert history[-1]["transmitted_bytes"] > 0
+        assert history[-1]["communication_edges"] > 0
+        assert 0.0 <= history[-1]["worst_client_accuracy"] <= 1.0
